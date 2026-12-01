@@ -46,7 +46,7 @@ const InsuranceListView = () => {
     try {
       await dispatch(aseguradoraDelete(id)).unwrap();
       toast.success("Borrado con éxito");
-      cargarAseguradoras();
+      await cargarAseguradoras();
     } catch (error) {
       toast.error("No se ha podido borrar la aseguradora");
       console.error(error);

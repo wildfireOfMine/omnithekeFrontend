@@ -10,6 +10,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import { useNavigate } from 'react-router-dom'
 import CustomButton from '../../components/CustomButton'
+import CustomCircular from '../../components/CustomCircular'
 
 const PatientSupression = () => {
   const dispatch = useDispatch();
@@ -72,8 +73,7 @@ const PatientSupression = () => {
       </Box>
 
       <Box sx={{ pt: "30px"}}>
-        { cargando && <CircularProgress/>}
-        {datos && 
+        {datos ? 
             <Card
                 sx={{
                     height: "100%",
@@ -271,7 +271,7 @@ const PatientSupression = () => {
                         <CustomButton backgroundColor="#590000" text="Borrar usuario" color="white" onClick={borrarPaciente}/>
                 </CardContent>
             </Card>
-        }
+        : cargando && <CustomCircular/>}
       </Box>
 
     </CustomBox>

@@ -8,8 +8,10 @@ import CustomProfile from '../../components/CustomProfile';
 import CustomButton from '../../components/CustomButton';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import CustomCircular from '../../components/CustomCircular';
 
 const DoctorListView = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -25,11 +27,31 @@ const DoctorListView = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  useEffect(() =>{
-    dispatch(todosDoctores({page: pagina, especialidad: especialidad, search: busqueda, aseguradora: aseguradora})).unwrap().then(datos => setDatos(datos));
-    dispatch(todasEspecialidades()).unwrap().then((datos) => setEspecialidades(datos));
-    dispatch(todasAseguradoras()).unwrap().then((datos) => setAseguradoras(datos));
-  }, [dispatch, pagina, especialidad, busqueda, aseguradora])
+  useEffect(() => {
+    const cargarDatos = async () => {
+      setCargando(true);
+
+      try {
+        const [doctores, listaEspecialidades, listaAseguradoras] =
+          await Promise.all([
+            dispatch(todosDoctores({page: pagina, especialidad, search: busqueda, aseguradora})).unwrap(),
+            dispatch(todasEspecialidades()).unwrap(),
+            dispatch(todasAseguradoras()).unwrap()
+          ]);
+
+        setDatos(doctores);
+        setEspecialidades(listaEspecialidades);
+        setAseguradoras(listaAseguradoras);
+      } catch (error) {
+        console.error("Error", error);
+        toast.error("No se han podido cargar los datos.");
+      } finally {
+        setCargando(false);
+      }
+    };
+
+    cargarDatos();
+  }, [dispatch, pagina, especialidad, busqueda, aseguradora]);
   console.log(datos);
 
   const handleAnadir = () => {
@@ -37,11 +59,14 @@ const DoctorListView = () => {
   }
 
   const cargarDoctores = async () => {
+    setCargando(true);
       try {
         const respuesta = await dispatch(todosDoctores({page: pagina, especialidad: especialidad, search: busqueda, aseguradora: aseguradora})).unwrap()
         setDatos(respuesta);
       } catch (error) {
         console.error("Error al cargar doctores:", error);
+      } finally {
+        setCargando(false);
       }
   };
 
@@ -49,7 +74,7 @@ const DoctorListView = () => {
     try {
       await dispatch(doctorDelete(id)).unwrap();
       toast.success("Borrado con éxito");
-      cargarDoctores();
+      await cargarDoctores();
     } catch (error) {
       toast.error("No se ha podido borrar el doctor");
       console.error(error);
@@ -139,7 +164,8 @@ const DoctorListView = () => {
         <Box sx={{ display: "flex", justifyContent: "space-between"}}>
           <CustomButton text="Invitar un doctor" color="white" backgroundColor='#16a34a' onClick={handleAnadir}/>
         </Box>
-        {datos?.results?.length > 0 ? (
+        {cargando ? <CustomCircular/> 
+        : datos?.results?.length > 0 ? (
           <Box
               sx={{
                   display: "grid",
