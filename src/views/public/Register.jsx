@@ -44,6 +44,7 @@ const Register = () => {
 
   const handleFormulario = async (e) => {
     e.preventDefault();
+    toast.info("Cargando...");
     console.log(e.target);
     const {
         nombre, primerApellido, segundoApellido,
@@ -51,32 +52,40 @@ const Register = () => {
         documento, pais, correoElectronico,
         telefono, aseguradora ,contrasena
     } = e.currentTarget;
-    
-    try {
-      await dispatch(
-        registrarse({
-          nombre: nombre.value,
-          primerApellido: primerApellido.value,
-          segundoApellido: segundoApellido.value,
-          sexo: sexo.value,
-          fechaNacimiento: fechaNacimiento.value,
-          tipoDocumento: tipoDocumento.value,
-          documentoIdentidad: documento.value,
-          pais: pais.value,
-          correo: correoElectronico.value,
-          telefono: telefono.value,
-          aseguradoras: aseguradoraEscogida.includes("Público") === "Público" ? null : aseguradoraEscogida,
-          password: contrasena.value,
-          grupoSanguineo: grupoSanguineo
-          })
-        ).unwrap();
-      toast.success("Cuenta registrada con éxito. ¡Se ha enviado un correo a tu cuenta para verificarla!");
-      console.log("Sesión iniciada");
-      navigate("/iniciarSesion");
-    } catch (err) {
-      console.log(err);
-      toast.error(err);
+
+    if (contrasena.value.length < 8) {
+      toast.error("La contraseña tiene que tener 8 caracteres como mínimo");
+    } else if (contrasena.value != repetirContrasena.value) {
+      toast.error("Las contraseñas no coinciden")
+    } else {
+
+      try {
+        await dispatch(
+          registrarse({
+            nombre: nombre.value,
+            primerApellido: primerApellido.value,
+            segundoApellido: segundoApellido.value,
+            sexo: sexo.value,
+            fechaNacimiento: fechaNacimiento.value,
+            tipoDocumento: tipoDocumento.value,
+            documentoIdentidad: documento.value,
+            pais: pais.value,
+            correo: correoElectronico.value,
+            telefono: telefono.value,
+            aseguradoras: aseguradoraEscogida.includes("Público") === "Público" ? null : aseguradoraEscogida,
+            password: contrasena.value,
+            grupoSanguineo: grupoSanguineo
+            })
+          ).unwrap();
+          toast.success("Cuenta registrada con éxito. ¡Se ha enviado un correo a tu cuenta para verificarla!");
+          console.log("Sesión iniciada");
+          navigate("/iniciarSesion");
+        } catch (err) {
+          console.log(err);
+          toast.error(err);
+        }
     }
+    
     
   }
 
@@ -185,6 +194,21 @@ const Register = () => {
                 Contraseña
               </Typography>
               <TextField fullWidth type="password" id="contrasena" name="contrasena"/>
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 12 }}>
+              <Typography component="label" htmlFor="repetirContrasena"
+                sx={{
+                  display: "block",
+                  mb: 1,
+                  fontWeight: 600,
+                  color: "#374151",
+                  textAlign: "left"
+                }}
+              >
+                Repetir contraseña
+              </Typography>
+              <TextField fullWidth type="password" id="repetirContrasena" name="repetirContrasena"/>
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>

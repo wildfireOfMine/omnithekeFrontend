@@ -16,6 +16,7 @@ const NewPassword = () => {
 
   const handleFormulario = async (e) => {
       e.preventDefault();
+      toast.info("Cargando...");
       console.log(e.target);
       const contrasena = e.currentTarget.contrasena.value;
       const nuevaContrasena =  e.currentTarget.nuevaContrasena.value;

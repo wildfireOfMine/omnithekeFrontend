@@ -15,6 +15,7 @@ const Login = () => {
 
   const handleFormulario = async (e) => {
     e.preventDefault();
+    toast.info("Cargando...");
     console.log(e.target);
     const {documento, contrasena} = e.currentTarget;
     console.log(documento.value);
