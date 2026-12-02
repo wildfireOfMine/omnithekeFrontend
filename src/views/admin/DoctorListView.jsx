@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
-import { doctorDelete, todasAseguradoras, todasEspecialidades, todosDoctores } from '../../store/UserSlice';
+import { deleteDoctor, todasAseguradoras, todasEspecialidades, todosDoctores } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { MenuItem, Pagination, TextField, Typography } from '@mui/material';
 import { Box } from '@mui/system';
@@ -72,7 +72,7 @@ const DoctorListView = () => {
 
   const handleBorrar = async (id) => {
     try {
-      await dispatch(doctorDelete(id)).unwrap();
+      await dispatch(deleteDoctor(id)).unwrap();
       toast.success("Borrado con éxito");
       await cargarDoctores();
     } catch (error) {

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { doctor, doctorPut, todasAseguradoras, todasEspecialidades } from '../../store/UserSlice';
+import { getDoctor, putDoctor, todasAseguradoras, todasEspecialidades } from '../../store/UserSlice';
 import { toast } from 'react-toastify';
 import CustomBox from '../../components/CustomBox';
 import { Box, Grid } from '@mui/system';
@@ -30,7 +30,7 @@ const EditDoctor = () => {
   useEffect(() =>{
       dispatch(todasAseguradoras()).unwrap().then((datos) => setAseguradoras(datos));
       dispatch(todasEspecialidades()).unwrap().then((datos) => setEspecialidades(datos));
-      dispatch(doctor(doctorId)).unwrap().then((datos) => {
+      dispatch(getDoctor(doctorId)).unwrap().then((datos) => {
         setDatos(datos);
         setSexo(datos.sexo);
         setTipoDocumento(datos.tipoDocumento);
@@ -89,7 +89,7 @@ const EditDoctor = () => {
         especialidad: especialidadEscogida,
     }
     try {
-        await dispatch(doctorPut({doctorPk: doctorId, doctor})).unwrap();
+        await dispatch(putDoctor({doctorPk: doctorId, doctor})).unwrap();
         toast.success("Cuenta editada con éxito");
         navigate("/admin/doctores");
     } catch (err) {

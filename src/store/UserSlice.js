@@ -146,13 +146,13 @@ export const registrarseDoctor = createAsyncThunk(
   }
 );
 
-export const doctor = createAsyncThunk(
-  "user/doctor",
+export const getDoctor = createAsyncThunk(
+  "user/getDoctor",
   async (doctorPk, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.get(`${BACKEND_URL}users/api/doctor/${doctorPk}/`, {
+      const respuesta = await axios.get(`${BACKEND_URL}users/api/getDoctor/${doctorPk}/`, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }
@@ -165,13 +165,13 @@ export const doctor = createAsyncThunk(
   }
 );
 
-export const doctorPut = createAsyncThunk(
-  "user/doctorDelete",
+export const putDoctor = createAsyncThunk(
+  "user/putDoctor",
   async ({doctorPk, doctor}, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.put(`${BACKEND_URL}users/api/doctorPut/${doctorPk}/`, doctor, {
+      const respuesta = await axios.put(`${BACKEND_URL}users/api/putDoctor/${doctorPk}/`, doctor, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }
@@ -184,13 +184,13 @@ export const doctorPut = createAsyncThunk(
   }
 );
 
-export const doctorDelete = createAsyncThunk(
-  "user/doctorDelete",
+export const deleteDoctor = createAsyncThunk(
+  "user/deleteDoctor",
   async (doctorPk, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.delete(`${BACKEND_URL}users/api/doctorDelete/${doctorPk}/`, {
+      const respuesta = await axios.delete(`${BACKEND_URL}users/api/deleteDoctor/${doctorPk}/`, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }

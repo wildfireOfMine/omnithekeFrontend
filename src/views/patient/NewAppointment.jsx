@@ -3,7 +3,7 @@ import CustomBox from '../../components/CustomBox'
 import { Button, Card, CardContent, TextField, Typography } from '@mui/material'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useDispatch } from 'react-redux'
-import { doctor } from '../../store/UserSlice'
+import { getDoctor } from '../../store/UserSlice'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar'
 import { Box, Grid } from '@mui/system'
@@ -43,7 +43,7 @@ const NewAppointment = () => {
   useEffect(() =>{
     const cargarDatos = async () => {
       try {
-        const datosDoctor = await dispatch(doctor(doctorId)).unwrap();
+        const datosDoctor = await dispatch(getDoctor(doctorId)).unwrap();
         setDatos(datosDoctor);
 
         const horariosDoctor = await dispatch(horariosDisponibles(doctorId)).unwrap();
