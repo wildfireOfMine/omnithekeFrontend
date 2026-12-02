@@ -3,7 +3,7 @@ import CustomBox from '../../components/CustomBox'
 import { Avatar, Button, Card, CardContent, CircularProgress, Divider, TextField, Typography } from '@mui/material'
 import { Box, Grid, Stack } from '@mui/system'
 import { useDispatch } from 'react-redux'
-import { pacienteDelete, pacienteGet } from '../../store/UserSlice'
+import { deletePaciente, getPaciente } from '../../store/UserSlice'
 import { toast } from 'react-toastify'
 import { Bloodtype, Business, CalendarMonth, Fingerprint, Wc } from '@mui/icons-material'
 import EmailIcon from "@mui/icons-material/Email";
@@ -23,7 +23,7 @@ const PatientSupression = () => {
     e.preventDefault()
     setCargando(true);
     try {
-        const respuesta = await dispatch(pacienteGet(texto)).unwrap();
+        const respuesta = await dispatch(getPaciente(texto)).unwrap();
         setCargando(false);
         setDatos(respuesta);
     } catch (error) {
@@ -35,7 +35,7 @@ const PatientSupression = () => {
 
   const borrarPaciente = async () => {
     try {
-        await dispatch(pacienteDelete(datos.id)).unwrap();
+        await dispatch(deletePaciente(datos.id)).unwrap();
         toast.success("Paciente borrado con éxito");
         navigate(-1);
     } catch (error) {

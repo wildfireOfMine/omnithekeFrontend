@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { recepcionistaGet, recepcionistaPut } from '../../store/UserSlice';
+import { getRecepcionista, putRecepcionista } from '../../store/UserSlice';
 import { toast } from 'react-toastify';
 import CustomBox from '../../components/CustomBox';
 import { Box, Grid } from '@mui/system';
@@ -22,7 +22,7 @@ const EditReceptionist = () => {
   const { recepcionistaId } = useParams();
 
   useEffect(() =>{
-      dispatch(recepcionistaGet(recepcionistaId)).unwrap().then((datos) => {
+      dispatch(getRecepcionista(recepcionistaId)).unwrap().then((datos) => {
         setDatos(datos);
         setSexo(datos.sexo);
         setTipoDocumento(datos.tipoDocumento);
@@ -69,7 +69,7 @@ const EditReceptionist = () => {
         telefono: e.currentTarget.telefono.value,
     }
     try {
-        await dispatch(recepcionistaPut({recepcionistaPk: recepcionistaId, recepcionista})).unwrap();
+        await dispatch(putRecepcionista({recepcionistaPk: recepcionistaId, recepcionista})).unwrap();
         toast.success("Cuenta editada con éxito");
         navigate("/admin/recepcionistas");
     } catch (err) {

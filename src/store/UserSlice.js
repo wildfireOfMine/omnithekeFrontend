@@ -504,13 +504,13 @@ export const registrarseRecepcionista = createAsyncThunk(
   }
 );
 
-export const recepcionistaGet = createAsyncThunk(
-  "user/recepcionistaGet",
+export const getRecepcionista = createAsyncThunk(
+  "user/getRecepcionista",
   async (recepcionistaPk, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.get(`${BACKEND_URL}users/api/recepcionistaGet/${recepcionistaPk}/`, {
+      const respuesta = await axios.get(`${BACKEND_URL}users/api/getRecepcionista/${recepcionistaPk}/`, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }
@@ -523,13 +523,13 @@ export const recepcionistaGet = createAsyncThunk(
   }
 );
 
-export const recepcionistaPut = createAsyncThunk(
-  "user/recepcionistaPut",
+export const putRecepcionista = createAsyncThunk(
+  "user/putRecepcionista",
   async ({recepcionistaPk, recepcionista}, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.put(`${BACKEND_URL}users/api/recepcionistaPut/${recepcionistaPk}/`, recepcionista, {
+      const respuesta = await axios.put(`${BACKEND_URL}users/api/putRecepcionista/${recepcionistaPk}/`, recepcionista, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }
@@ -542,13 +542,13 @@ export const recepcionistaPut = createAsyncThunk(
   }
 );
 
-export const recepcionistaDelete = createAsyncThunk(
-  "user/recepcionistaDelete",
+export const deleteRecepcionista = createAsyncThunk(
+  "user/deleteRecepcionista",
   async (recepcionistaPk, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.delete(`${BACKEND_URL}users/api/recepcionistaDelete/${recepcionistaPk}/`, {
+      const respuesta = await axios.delete(`${BACKEND_URL}users/api/deleteRecepcionista/${recepcionistaPk}/`, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }
@@ -561,13 +561,13 @@ export const recepcionistaDelete = createAsyncThunk(
   }
 );
 
-export const pacienteGet = createAsyncThunk(
-  "user/recepcionistaGet",
+export const getPaciente = createAsyncThunk(
+  "user/getPaciente",
   async (recepcionistaPk, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.get(`${BACKEND_URL}users/api/pacienteGet/${recepcionistaPk}/`, {
+      const respuesta = await axios.get(`${BACKEND_URL}users/api/getPaciente/${recepcionistaPk}/`, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }
@@ -580,13 +580,13 @@ export const pacienteGet = createAsyncThunk(
   }
 );
 
-export const pacientePatch = createAsyncThunk(
-  "user/doctorDelete",
+export const patchPaciente = createAsyncThunk(
+  "user/patchPaciente",
   async (pacientePk, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.put(`${BACKEND_URL}users/api/pacientePatch/${pacientePk}/`, {"penalizado":true}, {
+      const respuesta = await axios.put(`${BACKEND_URL}users/api/patchPaciente/${pacientePk}/`, {"penalizado":true}, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }
@@ -599,13 +599,13 @@ export const pacientePatch = createAsyncThunk(
   }
 );
 
-export const pacienteDelete = createAsyncThunk(
-  "user/recepcionistaDelete",
+export const deletePaciente = createAsyncThunk(
+  "user/deletePaciente",
   async (recepcionistaPk, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.delete(`${BACKEND_URL}users/api/pacienteDelete/${recepcionistaPk}/`, {
+      const respuesta = await axios.delete(`${BACKEND_URL}users/api/deletePaciente/${recepcionistaPk}/`, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }

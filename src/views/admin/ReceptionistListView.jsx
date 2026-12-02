@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { recepcionistaDelete, todosRecepcionistasList } from '../../store/UserSlice';
+import { deleteRecepcionista, todosRecepcionistasList } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { MenuItem, Pagination, TextField, Typography } from '@mui/material';
 import { Box } from '@mui/system';
@@ -41,7 +41,7 @@ const ReceptionistListView = () => {
 
   const handleBorrar = async (id) => {
     try {
-      await dispatch(recepcionistaDelete(id)).unwrap();
+      await dispatch(deleteRecepcionista(id)).unwrap();
       toast.success("Borrado con éxito");
       cargarRecepcionistas();
     } catch (error) {
