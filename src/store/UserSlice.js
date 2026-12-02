@@ -251,14 +251,14 @@ export const todasEspecialidadesList = createAsyncThunk(
   }
 );
 
-export const especialidadGet = createAsyncThunk(
-  "user/especialidadGet",
+export const getEspecialidad = createAsyncThunk(
+  "user/getEspecialidad",
   async (especialidadId, { rejectWithValue, getState }) => {
     try{
       const state = getState();
       const session = state.users.session;
       console.log(especialidadId);
-      const respuesta = await axios.get(`${BACKEND_URL}users/api/especialidadGet/${especialidadId}/`, {
+      const respuesta = await axios.get(`${BACKEND_URL}users/api/getEspecialidad/${especialidadId}/`, {
           headers: {
             Authorization: `Bearer ${session.token}`
           }
@@ -272,14 +272,14 @@ export const especialidadGet = createAsyncThunk(
   }
 )
 
-export const especialidadPost = createAsyncThunk(
-  "user/especialidadPost",
+export const postEspecialidad = createAsyncThunk(
+  "user/postEspecialidad",
   async (especialidad, { rejectWithValue, getState }) => {
     try{
       const state = getState();
       const session = state.users.session;
       console.log(especialidad);
-      const respuesta = await axios.post(`${BACKEND_URL}users/api/especialidadPost/`, especialidad, {
+      const respuesta = await axios.post(`${BACKEND_URL}users/api/postEspecialidad/`, especialidad, {
           headers: {
             Authorization: `Bearer ${session.token}`
           }
@@ -291,14 +291,14 @@ export const especialidadPost = createAsyncThunk(
   }
 )
 
-export const especialidadPut = createAsyncThunk(
-  "user/especialidadPut",
+export const putEspecialidad = createAsyncThunk(
+  "user/putEspecialidad",
   async (especialidad, { rejectWithValue, getState }) => {
     try{
       const state = getState();
       const session = state.users.session;
       console.log(especialidad);
-      const respuesta = await axios.put(`${BACKEND_URL}users/api/especialidadPut/${especialidad.id}/`, especialidad, {
+      const respuesta = await axios.put(`${BACKEND_URL}users/api/putEspecialidad/${especialidad.id}/`, especialidad, {
           headers: {
             Authorization: `Bearer ${session.token}`
           }
@@ -310,14 +310,14 @@ export const especialidadPut = createAsyncThunk(
   }
 )
 
-export const especialidadDelete = createAsyncThunk(
-  "user/especialidadDelete",
+export const deleteEspecialidad = createAsyncThunk(
+  "user/deleteEspecialidad",
   async (especialidadId, { rejectWithValue, getState }) => {
     try{
       const state = getState();
       const session = state.users.session;
       console.log(especialidadId);
-      const respuesta = await axios.delete(`${BACKEND_URL}users/api/especialidadDelete/${especialidadId}/`, {
+      const respuesta = await axios.delete(`${BACKEND_URL}users/api/deleteEspecialidad/${especialidadId}/`, {
           headers: {
             Authorization: `Bearer ${session.token}`
           }

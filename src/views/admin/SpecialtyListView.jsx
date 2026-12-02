@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
-import { especialidadDelete, todasEspecialidadesList } from '../../store/UserSlice';
+import { deleteEspecialidad, todasEspecialidadesList } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { Box, Button, Pagination, Paper, TextField, Typography } from '@mui/material';
 import CustomCard from '../../components/CustomCard';
@@ -42,7 +42,7 @@ const SpecialtyListView = () => {
 
   const handleBorrar = async (id) => {
     try {
-      await dispatch(especialidadDelete(id)).unwrap();
+      await dispatch(deleteEspecialidad(id)).unwrap();
       toast.success("Borrado con éxito");
       await cargarEspecialidades();
     } catch (error) {

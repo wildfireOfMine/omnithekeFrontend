@@ -3,7 +3,7 @@ import CustomBox from '../../components/CustomBox'
 import CustomFieldText from '../../components/CustomFieldText'
 import { Box, Typography } from '@mui/material'
 import { useDispatch } from 'react-redux'
-import { especialidadGet, especialidadPost, especialidadPut } from '../../store/UserSlice'
+import { getEspecialidad, putEspecialidad } from '../../store/UserSlice'
 import { useNavigate, useParams } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
@@ -14,7 +14,7 @@ const EditSpecialty = () => {
   const [datos, setDatos] = useState({});
 
   useEffect(() => {
-    dispatch(especialidadGet(especialidadId)).unwrap().then((datos) => setDatos(datos));
+    dispatch(getEspecialidad(especialidadId)).unwrap().then((datos) => setDatos(datos));
   }, []);
   console.log(datos);
 
@@ -23,7 +23,7 @@ const EditSpecialty = () => {
     console.log(e);
     const nombre = e.currentTarget.especialidad.value;
     try {
-        await dispatch(especialidadPut({id: especialidadId, nombre: nombre})).unwrap();
+        await dispatch(putEspecialidad({id: especialidadId, nombre: nombre})).unwrap();
         toast.success("Especialidad registrada con éxito con éxito");
         navigate("/admin/especialidades");
     } catch (err) {
