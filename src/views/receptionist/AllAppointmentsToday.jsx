@@ -3,7 +3,7 @@ import { confirmarCita, misCitasDoctorHoy, todasCitasHoy } from '../../store/App
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import CustomBox from '../../components/CustomBox';
-import { Box, Card, Chip, Divider, Pagination, Typography } from '@mui/material';
+import { Box, Card, Chip, Divider, Pagination, TextField, Typography } from '@mui/material';
 import CustomButton from '../../components/CustomButton';
 import dayjs from "dayjs"
 import 'dayjs/locale/es';
@@ -28,6 +28,7 @@ const AllAppointmentsToday = () => {
   };
 
   const navigate = useNavigate();
+  const [busqueda, setBusqueda] = useState("");
   const dispatch = useDispatch();
   const [datos, setDatos] = useState({
       count: 0,
@@ -38,18 +39,18 @@ const AllAppointmentsToday = () => {
   const [pagina, setPagina] = useState(1);
 
   useEffect(() => {
-    dispatch(todasCitasHoy({page: pagina})).unwrap().then((datos) => setDatos(datos));
-  }, [dispatch, pagina])
+    dispatch(todasCitasHoy({page: pagina, search: busqueda})).unwrap().then((datos) => setDatos(datos));
+  }, [dispatch, pagina, busqueda])
   console.log(datos);
 
-    const cargarCitas = async () => {
-      try {
-        const respuesta = await dispatch(todasCitasHoy({page: pagina})).unwrap()
-        console.log(respuesta);
-        setDatos(respuesta);
-      } catch (error) {
-        console.error("Error al cargar citas:", error);
-      }
+  const cargarCitas = async () => {
+    try {
+      const respuesta = await dispatch(todasCitasHoy({page: pagina})).unwrap()
+      console.log(respuesta);
+      setDatos(respuesta);
+    } catch (error) {
+      console.error("Error al cargar citas:", error);
+    }
   };
 
   const handleCustomButton = async (id) => {
@@ -75,8 +76,20 @@ const AllAppointmentsToday = () => {
           Todas las Citas de Hoy
         </Typography>
 
+        <Box sx={{ gap: 2, mt: 2}}>
+
+          <TextField fullWidth
+            label="Nombre del paciente" placeholder="Busca por nombre..."
+            value={busqueda}
+            onChange={(e) => {
+              setBusqueda(e.target.value);
+              setPagina(1);
+            }}
+          />
+        </Box>
+
         <Box sx={{ mt: 6 }}>
-            {datos?.results?.length > 0 ? (
+          {datos?.results?.length > 0 ? (
             <Box
                 sx={{
                     
