@@ -54,7 +54,7 @@ const EditSpecialty = () => {
       <Typography sx={{ textAlign: "center", color: "#6b7280", fontSize: "1rem", mb: 4,}}>Tan solo escribe la especialidad, ¡y ya!</Typography>
       <Box>
         <CustomFieldText title="Escribe la nueva especialidad" idName="especialidad" placeholder="Oftalmología, hematología..." 
-        textCustomButton="Añadir" maxWidth="680px" onSubmit={handleFormulario} value={datos?.nombre} onChange={handleCambio}/>
+        textCustomButton="Añadir" maxWidth="680px" onSubmit={handleFormulario} value={datos?.nombre ?? ""} onChange={handleCambio}/>
       </Box> 
     </CustomBox>
   )
