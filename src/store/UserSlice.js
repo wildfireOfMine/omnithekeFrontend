@@ -377,14 +377,14 @@ export const todasAseguradorasList = createAsyncThunk(
   }
 );
 
-export const aseguradoraGet = createAsyncThunk(
-  "user/aseguradoraGet",
+export const getAseguradora = createAsyncThunk(
+  "user/getAseguradora",
   async (aseguradoraId, { rejectWithValue, getState }) => {
     try{
       const state = getState();
       const session = state.users.session;
       console.log(aseguradoraId);
-      const respuesta = await axios.get(`${BACKEND_URL}users/api/aseguradoraGet/${aseguradoraId}/`, {
+      const respuesta = await axios.get(`${BACKEND_URL}users/api/getAseguradora/${aseguradoraId}/`, {
           headers: {
             Authorization: `Bearer ${session.token}`
           }
@@ -398,14 +398,14 @@ export const aseguradoraGet = createAsyncThunk(
   }
 )
 
-export const aseguradoraPost = createAsyncThunk(
-  "user/aseguradoraPost",
+export const postAseguradora = createAsyncThunk(
+  "user/postAseguradora",
   async (aseguradora, { rejectWithValue, getState }) => {
     try{
       const state = getState();
       const session = state.users.session;
       console.log(aseguradora);
-      const respuesta = await axios.post(`${BACKEND_URL}users/api/aseguradoraPost/`, aseguradora, {
+      const respuesta = await axios.post(`${BACKEND_URL}users/api/postAseguradora/`, aseguradora, {
           headers: {
             Authorization: `Bearer ${session.token}`
           }
@@ -417,14 +417,14 @@ export const aseguradoraPost = createAsyncThunk(
   }
 )
 
-export const aseguradoraPut = createAsyncThunk(
-  "user/aseguradoraPut",
+export const putAseguradora = createAsyncThunk(
+  "user/putAseguradora",
   async ({aseguradoraId, aseguradora}, { rejectWithValue, getState }) => {
     try{
       const state = getState();
       const session = state.users.session;
       console.log(aseguradora);
-      const respuesta = await axios.put(`${BACKEND_URL}users/api/aseguradoraPut/${aseguradoraId}/`, aseguradora, {
+      const respuesta = await axios.put(`${BACKEND_URL}users/api/putAseguradora/${aseguradoraId}/`, aseguradora, {
           headers: {
             Authorization: `Bearer ${session.token}`
           }
@@ -436,14 +436,14 @@ export const aseguradoraPut = createAsyncThunk(
   }
 )
 
-export const aseguradoraDelete = createAsyncThunk(
-  "user/aseguradoraDelete",
+export const deleteAseguradora = createAsyncThunk(
+  "user/deleteAseguradora",
   async (aseguradoraId, { rejectWithValue, getState }) => {
     try{
       const state = getState();
       const session = state.users.session;
       console.log(aseguradoraId);
-      const respuesta = await axios.delete(`${BACKEND_URL}users/api/aseguradoraDelete/${aseguradoraId}/`, {
+      const respuesta = await axios.delete(`${BACKEND_URL}users/api/deleteAseguradora/${aseguradoraId}/`, {
           headers: {
             Authorization: `Bearer ${session.token}`
           }

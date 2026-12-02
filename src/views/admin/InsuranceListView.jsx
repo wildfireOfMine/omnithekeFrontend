@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { aseguradoraDelete, todasAseguradorasList } from '../../store/UserSlice';
+import { deleteAseguradora, todasAseguradorasList } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { Avatar, Box, Button, Card, CardContent, Divider, Pagination, Paper, TextField, Typography } from '@mui/material';
 import EmailIcon from "@mui/icons-material/Email";
@@ -44,7 +44,7 @@ const InsuranceListView = () => {
 
   const handleBorrar = async (id) => {
     try {
-      await dispatch(aseguradoraDelete(id)).unwrap();
+      await dispatch(deleteAseguradora(id)).unwrap();
       toast.success("Borrado con éxito");
       await cargarAseguradoras();
     } catch (error) {
