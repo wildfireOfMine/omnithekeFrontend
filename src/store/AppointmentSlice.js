@@ -67,7 +67,7 @@ export const misCitas = createAsyncThunk(
       }
 
       if (doctor) {
-        params.append("doctor", doctor);
+        params.append("search", doctor);
       }
 
       const respuesta = await axios.get(`${BACKEND_URL}appointments/api/misCitas/?${params.toString()}`, {

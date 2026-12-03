@@ -5,7 +5,7 @@ import { Box, Grid, Stack } from '@mui/system'
 import { useDispatch } from 'react-redux'
 import { deletePaciente, getPaciente } from '../../store/UserSlice'
 import { toast } from 'react-toastify'
-import { Bloodtype, Business, CalendarMonth, Fingerprint, Wc } from '@mui/icons-material'
+import { Block, Bloodtype, Business, CalendarMonth, Fingerprint, Wc } from '@mui/icons-material'
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import { useNavigate } from 'react-router-dom'
@@ -35,8 +35,8 @@ const PatientSupression = () => {
 
   const borrarPaciente = async () => {
     try {
-        await dispatch(deletePaciente(datos.id)).unwrap();
-        toast.success("Paciente borrado con éxito");
+        const respuesta = await dispatch(deletePaciente(datos.id)).unwrap();
+        toast.success(respuesta.mensaje);
         navigate(-1);
     } catch (error) {
         toast.error("No se ha podido borrar el paciente");
@@ -135,6 +135,22 @@ const PatientSupression = () => {
                             </Typography>
                         </Box>
 
+
+                        {!datos.usuarioActivo && 
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1.5,
+                                }}
+                            >
+                                <Block color="action" fontSize="small" />
+
+                                <Typography variant="body2">
+                                    Usuario bloqueado
+                                </Typography>
+                            </Box> 
+                        }
                     </Box>
 
                     <Divider sx={{ mb: 2 }} />
@@ -268,8 +284,11 @@ const PatientSupression = () => {
                             </Grid>
                             
                         </Grid>
-                            
-                        <CustomButton backgroundColor="#590000" text="Borrar usuario" color="white" onClick={borrarPaciente}/>
+
+                        { datos.usuarioActivo ? <CustomButton backgroundColor="#590000" text="Borrar usuario" color="white" onClick={borrarPaciente}/>
+                        : <CustomButton backgroundColor="#590000" text="Este usuario ya está bloqueado" color="white"/> 
+                        }  
+                        
                 </CardContent>
             </Card>
         }

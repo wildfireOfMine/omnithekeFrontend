@@ -195,7 +195,7 @@ export const deleteDoctor = createAsyncThunk(
           Authorization: `Bearer ${session.token}`
         }
       });
-
+      console.log(respuesta);
       return respuesta.data
     } catch (error) {
       return rejectWithValue(error.response?.data || "No se ha podido extraer el doctor");
@@ -582,11 +582,11 @@ export const getPaciente = createAsyncThunk(
 
 export const patchPaciente = createAsyncThunk(
   "user/patchPaciente",
-  async (pacientePk, { rejectWithValue, getState }) => {
+  async ({pacientePk, parche}, { rejectWithValue, getState }) => {
     try {
       const state = getState();
       const session = state.users.session;
-      const respuesta = await axios.put(`${BACKEND_URL}users/api/patchPaciente/${pacientePk}/`, {"penalizado":true}, {
+      const respuesta = await axios.put(`${BACKEND_URL}users/api/patchPaciente/${pacientePk}/`, parche, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }

@@ -71,9 +71,11 @@ const DoctorListView = () => {
   };
 
   const handleBorrar = async (id) => {
+    console.log("Entra");
     try {
-      await dispatch(deleteDoctor(id)).unwrap();
-      toast.success("Borrado con éxito");
+      const respuesta = await dispatch(deleteDoctor(id)).unwrap();
+      console.log(respuesta);
+      toast.success(respuesta.mensaje);
       await cargarDoctores();
     } catch (error) {
       toast.error("No se ha podido borrar el doctor");
