@@ -13,6 +13,7 @@ const HaveYouForgottenYourPassword = () => {
 
   const handleFormulario = async (e) => {
     e.preventDefault();
+    toast.info("Cargando...");
     const documento = e.currentTarget.documento.value;
     try {
         await dispatch(solicitarRecuperacion({documento})).unwrap();

@@ -5,8 +5,11 @@ import { todasEspecialidades } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { Box, MenuItem, Pagination, TextField, Typography } from '@mui/material';
 import CustomQuery from '../../components/CustomQuery';
+import { toast } from 'react-toastify';
+import CustomCircular from '../../components/CustomCircular';
 
 const MyQueries = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -20,8 +23,24 @@ const MyQueries = () => {
   const dispatch = useDispatch();
 
   useEffect(()=>{
-    dispatch(misConsultasDoctor({page: pagina, paciente: paciente, especialidad: especialidad})).unwrap().then(datos => setDatos(datos));
-    dispatch(todasEspecialidades()).unwrap().then((datos) => setEspecialidades(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        const [consultas, especialidades] = await Promise.all([
+          dispatch(misConsultasDoctor({page: pagina, paciente: paciente, especialidad: especialidad})).unwrap(),
+          dispatch(todasEspecialidades()).unwrap()
+        ])
+
+        setDatos(consultas);
+        setEspecialidades(especialidades);
+      } catch (err) {
+        console.log("Error", err);
+        toast.error("Ha habido un problema");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch, pagina, especialidad, paciente]);
 
   console.log(datos);
@@ -61,7 +80,8 @@ const MyQueries = () => {
         </Box>
 
         <Box sx={{ mt: 6 }}>
-            {datos?.results?.length > 0 ? (
+            {cargando ? <CustomCircular/> 
+            : datos?.results?.length > 0 ? (
             <Box
                 sx={{
                     display: "grid",

@@ -45,6 +45,7 @@ const ReceptionistRegister = () => {
 
   const handleFormulario = async (e) => {
     e.preventDefault();
+    toast.info("Cargando...");
     console.log(e.target);
     const {
         nombre, primerApellido, segundoApellido,
@@ -52,34 +53,40 @@ const ReceptionistRegister = () => {
         documento, pais, correoElectronico,
         telefono, aseguradora ,contrasena
     } = e.currentTarget;
-    
-    try {
-      await dispatch(
-        registrarseRecepcionista({
-          nombre: nombre.value,
-          primerApellido: primerApellido.value,
-          segundoApellido: segundoApellido.value,
-          sexo: sexo.value,
-          fechaNacimiento: fechaNacimiento.value,
-          tipoDocumento: tipoDocumento.value,
-          documentoIdentidad: documento.value,
-          pais: pais.value,
-          telefono: telefono.value,
-          password: contrasena.value,
-          grupoSanguineo: grupoSanguineo,
-          uid: uid,
-          token: token
+
+    if (contrasena.value.length < 8) {
+      toast.error("La contraseña tiene que tener 8 caracteres como mínimo");
+    } else if (contrasena.value != repetirContrasena.value) {
+      toast.error("Las contraseñas no coinciden")
+     } else { 
+      try {
+        await dispatch(
+          registrarseRecepcionista({
+            nombre: nombre.value,
+            primerApellido: primerApellido.value,
+            segundoApellido: segundoApellido.value,
+            sexo: sexo.value,
+            fechaNacimiento: fechaNacimiento.value,
+            tipoDocumento: tipoDocumento.value,
+            documentoIdentidad: documento.value,
+            pais: pais.value,
+            telefono: telefono.value,
+            password: contrasena.value,
+            grupoSanguineo: grupoSanguineo,
+            uid: uid,
+            token: token
           })
-        ).unwrap();
-      toast.success("Cuenta registrada con éxito. ¡Puedes iniciar sesión como recepcionista!");
-      console.log("Sesión iniciada");
-      navigate("/iniciarSesion");
-    } catch (err) {
-      console.log(err);
-      Object.values(err).flat().forEach((mensaje) => toast.error(mensaje));
+          ).unwrap();
+          toast.success("Cuenta registrada con éxito. ¡Puedes iniciar sesión como recepcionista!");
+          console.log("Sesión iniciada");
+          navigate("/iniciarSesion");
+        } catch (err) {
+          console.log(err);
+          Object.values(err).flat().forEach((mensaje) => toast.error(mensaje));
+        }
+      }
     }
-    
-  }
+
     return (
     <CustomBox>
       <Box
@@ -185,6 +192,21 @@ const ReceptionistRegister = () => {
                 Contraseña
               </Typography>
               <TextField fullWidth type="password" id="contrasena" name="contrasena"/>
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 12 }}>
+              <Typography component="label" htmlFor="repetirContrasena"
+                sx={{
+                  display: "block",
+                  mb: 1,
+                  fontWeight: 600,
+                  color: "#374151",
+                  textAlign: "left"
+                }}
+              >
+                Repetir contraseña
+              </Typography>
+              <TextField fullWidth type="password" id="repetirContrasena" name="repetirContrasena"/>
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>

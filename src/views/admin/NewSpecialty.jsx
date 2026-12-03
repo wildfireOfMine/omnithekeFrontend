@@ -3,7 +3,7 @@ import CustomBox from '../../components/CustomBox'
 import CustomFieldText from '../../components/CustomFieldText'
 import { Box, Typography } from '@mui/material'
 import { useDispatch } from 'react-redux'
-import { especialidadPost } from '../../store/UserSlice'
+import { postEspecialidad } from '../../store/UserSlice'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
@@ -16,7 +16,7 @@ const NewSpecialty = () => {
     console.log(e);
     const nombre = e.currentTarget.especialidad.value;
     try {
-        await dispatch(especialidadPost({nombre})).unwrap();
+        await dispatch(postEspecialidad({nombre})).unwrap();
         toast.success("Especialidad registrada con éxito con éxito");
         navigate("/admin/especialidades");
     } catch (err) {

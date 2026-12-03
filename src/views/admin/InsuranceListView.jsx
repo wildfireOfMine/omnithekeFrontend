@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
-import { aseguradoraDelete, todasAseguradorasList } from '../../store/UserSlice';
+import { deleteAseguradora, todasAseguradorasList } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { Avatar, Box, Button, Card, CardContent, Divider, Pagination, Paper, TextField, Typography } from '@mui/material';
 import EmailIcon from "@mui/icons-material/Email";
@@ -10,8 +10,10 @@ import CustomButton from '../../components/CustomButton';
 import { Stack } from '@mui/system';
 import { Delete, Edit, OpenInNew, Web } from '@mui/icons-material';
 import { toast } from 'react-toastify';
+import CustomCircular from '../../components/CustomCircular';
 
 const InsuranceListView = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -24,7 +26,18 @@ const InsuranceListView = () => {
   const navigate = useNavigate();
 
   useEffect(() =>{
-    dispatch(todasAseguradorasList({page: pagina, search: busqueda})).unwrap().then(datos => setDatos(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        await dispatch(todasAseguradorasList({page: pagina, search: busqueda})).unwrap().then(datos => setDatos(datos));
+      } catch (err) {
+        console.error("Error", err);
+        toast.error("No se han podido cargar los datos");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch, pagina, busqueda])
   console.log(datos);
 
@@ -44,9 +57,9 @@ const InsuranceListView = () => {
 
   const handleBorrar = async (id) => {
     try {
-      await dispatch(aseguradoraDelete(id)).unwrap();
+      await dispatch(deleteAseguradora(id)).unwrap();
       toast.success("Borrado con éxito");
-      cargarAseguradoras();
+      await cargarAseguradoras();
     } catch (error) {
       toast.error("No se ha podido borrar la aseguradora");
       console.error(error);
@@ -95,7 +108,8 @@ const InsuranceListView = () => {
         <Box sx={{ display: "flex", justifyContent: "space-between"}}>
           <CustomButton text="Añadir una aseguradora" color="white" backgroundColor='#16a34a' onClick={handleAnadir}/>
         </Box>
-        {datos?.results?.length > 0 ? (
+        {cargando ? <CustomCircular/> 
+        : datos?.results?.length > 0 ? (
           <Box
               sx={{
                   display: "grid",

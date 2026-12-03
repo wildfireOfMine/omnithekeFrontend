@@ -5,7 +5,7 @@ import PhoneIcon from "@mui/icons-material/Phone";
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import React from 'react'
 import CustomButton from './CustomButton';
-import { Business, Delete, Edit } from '@mui/icons-material';
+import { Block, Business, Delete, Edit } from '@mui/icons-material';
 
 const CustomProfile = ({usuario, boton=true, adminPdv=false, handleBorrar, recepcionista=false}) => {
     const navigate = useNavigate();
@@ -87,6 +87,10 @@ const CustomProfile = ({usuario, boton=true, adminPdv=false, handleBorrar, recep
                         <Button size="small" color="error" sx={{ minWidth: "auto", p: 0.5 }} onClick={()=> handleBorrar(usuario.id)}>
                             <Delete fontSize="small" />
                         </Button>
+                        <Button size="small" color="error" sx={{ minWidth: "auto", p: 0.5 }}>
+                            { !usuario.usuarioActivo && <Block fontSize="small"/>}
+                        </Button>
+                        
                     </Box>
                     }
                 </Box>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
-import { doctor, doctorPut, todasAseguradoras, todasEspecialidades } from '../../store/UserSlice';
+import { getDoctor, putDoctor, todasAseguradoras, todasEspecialidades } from '../../store/UserSlice';
 import { toast } from 'react-toastify';
 import CustomBox from '../../components/CustomBox';
 import { Box, Grid } from '@mui/system';
@@ -24,13 +24,12 @@ const EditDoctor = () => {
   const [especialidadEscogida, setEspecialidadEscogida] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const {uid, token} = useParams();
   const { doctorId } = useParams();
 
   useEffect(() =>{
       dispatch(todasAseguradoras()).unwrap().then((datos) => setAseguradoras(datos));
       dispatch(todasEspecialidades()).unwrap().then((datos) => setEspecialidades(datos));
-      dispatch(doctor(doctorId)).unwrap().then((datos) => {
+      dispatch(getDoctor(doctorId)).unwrap().then((datos) => {
         setDatos(datos);
         setSexo(datos.sexo);
         setTipoDocumento(datos.tipoDocumento);
@@ -89,7 +88,7 @@ const EditDoctor = () => {
         especialidad: especialidadEscogida,
     }
     try {
-        await dispatch(doctorPut({doctorPk: doctorId, doctor})).unwrap();
+        await dispatch(putDoctor({doctorPk: doctorId, doctor})).unwrap();
         toast.success("Cuenta editada con éxito");
         navigate("/admin/doctores");
     } catch (err) {
@@ -375,43 +374,7 @@ const EditDoctor = () => {
               </TextField>
             </Grid>
 
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Typography component="label" htmlFor="aseguradora"
-                sx={{
-                  display: "block",
-                  mb: 1,
-                  fontWeight: 600,
-                  color: "#374151",
-                  textAlign: "left"
-                }}
-              >
-                Grupo Sanguíneo
-              </Typography>
-
-               <TextField
-                select
-                fullWidth
-                id="grupoSanguineo"
-                name="grupoSanguineo"
-                value={datos.grupoSanguineo ?? ""}
-                onChange={(e) => {
-                  setGrupoSanguineo(e.target.value);
-                }}
-              >
-                <MenuItem value="">No especificado</MenuItem>
-                <MenuItem value="A+">A+</MenuItem>
-                <MenuItem value="A-">A-</MenuItem>
-                <MenuItem value="B+">B+</MenuItem>
-                <MenuItem value="B-">B-</MenuItem>
-                <MenuItem value="AB+">AB+</MenuItem>
-                <MenuItem value="AB-">AB-</MenuItem>
-                <MenuItem value="O+">O+</MenuItem>
-                <MenuItem value="O-">O-</MenuItem>
-
-              </TextField>
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 6 }}>
+            <Grid size={{ xs: 12, md: 12 }}>
               <Typography component="label" htmlFor="numeroColegiado"
                 sx={{
                   display: "block",

@@ -46,6 +46,7 @@ const DoctorRegister = () => {
 
   const handleFormulario = async (e) => {
     e.preventDefault();
+    toast.info("Cargando...");
     console.log(e.target);
     
     const doctor = {
@@ -69,6 +70,8 @@ const DoctorRegister = () => {
     console.log(contrasena.value);
     if (contrasena.value.length < 8) {
       toast.error("La contraseña tiene que tener 8 caracteres como mínimo");
+    } else if (contrasena.value != repetirContrasena.value) {
+      toast.error("Las contraseñas no coinciden");
     } else {
       try {
         await dispatch(registrarseDoctor(doctor)).unwrap();
@@ -196,6 +199,21 @@ const DoctorRegister = () => {
                 Contraseña
               </Typography>
               <TextField fullWidth type="password" id="contrasena" name="contrasena"/>
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 12 }}>
+              <Typography component="label" htmlFor="repetirContrasena"
+                sx={{
+                  display: "block",
+                  mb: 1,
+                  fontWeight: 600,
+                  color: "#374151",
+                  textAlign: "left"
+                }}
+              >
+                Repetir contraseña
+              </Typography>
+              <TextField fullWidth type="password" id="repetirContrasena" name="repetirContrasena"/>
             </Grid>
 
             <Grid size={{ xs: 12, md: 6 }}>

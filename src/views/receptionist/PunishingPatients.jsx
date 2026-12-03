@@ -3,13 +3,14 @@ import CustomBox from '../../components/CustomBox'
 import { Avatar, Button, Card, CardContent, CircularProgress, Divider, TextField, Typography } from '@mui/material'
 import { Box, Grid, Stack } from '@mui/system'
 import { useDispatch } from 'react-redux'
-import { pacienteGet, pacientePatch } from '../../store/UserSlice'
+import { getPaciente, patchPaciente } from '../../store/UserSlice'
 import { toast } from 'react-toastify'
-import { Bloodtype, Business, CalendarMonth, Fingerprint, PersonOff, Wc } from '@mui/icons-material'
+import { Block, Bloodtype, Business, CalendarMonth, Fingerprint, PersonOff, Wc } from '@mui/icons-material'
 import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import { useNavigate } from 'react-router-dom'
 import CustomButton from '../../components/CustomButton'
+import CustomCircular from '../../components/CustomCircular'
 
 const PunishingPatients = () => {
   const dispatch = useDispatch();
@@ -22,7 +23,7 @@ const PunishingPatients = () => {
     e.preventDefault()
     setCargando(true);
     try {
-        const respuesta = await dispatch(pacienteGet(texto)).unwrap();
+        const respuesta = await dispatch(getPaciente(texto)).unwrap();
         setCargando(false);
         setDatos(respuesta);
     } catch (error) {
@@ -35,11 +36,24 @@ const PunishingPatients = () => {
   const penalizarPaciente = async () => {
     try {
         console.log(datos.id);
-        await dispatch(pacientePatch(datos.id)).unwrap();
+        const mensaje = {"penalizado":true}
+        await dispatch(patchPaciente({pacientePk: datos.id, parche: mensaje})).unwrap();
         toast.success("Paciente penalizado con éxito");
         navigate(-1);
     } catch (error) {
         toast.error("No se ha podido penalizar el paciente");
+    }
+  }
+
+  const despenalizarPaciente = async () => {
+    try {
+        console.log(datos.id);
+        const mensaje = {"penalizado":false}
+        await dispatch(patchPaciente({pacientePk: datos.id, parche: mensaje})).unwrap();
+        toast.success("Paciente despenalizado con éxito");
+        navigate(-1);
+    } catch (error) {
+        toast.error("No se ha podido desppenalizar el paciente");
     }
   }
   return (
@@ -73,8 +87,8 @@ const PunishingPatients = () => {
       </Box>
 
       <Box sx={{ pt: "30px"}}>
-        { cargando && <CircularProgress/>}
-        {datos && 
+        {cargando ? <CustomCircular/> 
+        : datos && 
             <Card
                 sx={{
                     height: "100%",
@@ -134,6 +148,22 @@ const PunishingPatients = () => {
                                 <strong>Paciente</strong>
                             </Typography>
                         </Box>
+
+                        {datos.penalizado && 
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 1.5,
+                                }}
+                            >
+                                <Block color="action" fontSize="small" />
+
+                                <Typography variant="body2">
+                                    Usuario penalizado
+                                </Typography>
+                            </Box> 
+                        }
 
                     </Box>
 
@@ -288,7 +318,9 @@ const PunishingPatients = () => {
                         { datos.citasSinAsistir < 3 ? 
                         <CustomButton backgroundColor="#ffffff" disabled text="Sólo se puede penalizar a usuarios que han faltado a 3 citas como mínimo" color="white" onClick={penalizarPaciente}/>
                         : 
+                        !datos.penalizado ?
                         <CustomButton backgroundColor="#590000" text="Penalizar usuario" color="white" onClick={penalizarPaciente}/>
+                        : <CustomButton backgroundColor="#16a34a" text="Despenalizar usuario" color="white" onClick={despenalizarPaciente}/>
                         }
                         
                 </CardContent>

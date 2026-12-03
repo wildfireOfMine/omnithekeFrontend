@@ -3,11 +3,13 @@ import { misCitasDoctorHoy } from '../../store/AppointmentSlice';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import CustomBox from '../../components/CustomBox';
-import { Box, Card, Chip, Divider, Pagination, Typography } from '@mui/material';
+import { Box, Card, Chip, Divider, Pagination, TextField, Typography } from '@mui/material';
 import CustomButton from '../../components/CustomButton';
 import dayjs from "dayjs"
 import 'dayjs/locale/es';
 import { Stack } from '@mui/system';
+import { toast } from 'react-toastify';
+import CustomCircular from '../../components/CustomCircular';
 
 const TodaysAppointments = () => {
   const nombresEstado = {
@@ -26,6 +28,7 @@ const TodaysAppointments = () => {
     no_asistio: "error"
   };
 
+  const [cargando, setCargando] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [datos, setDatos] = useState({
@@ -35,10 +38,22 @@ const TodaysAppointments = () => {
       results: []
   });
   const [pagina, setPagina] = useState(1);
+  const [busqueda, setBusqueda] = useState("");
 
   useEffect(() => {
-    dispatch(misCitasDoctorHoy({page: pagina})).unwrap().then((datos) => setDatos(datos));
-  }, [dispatch, pagina])
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        await dispatch(misCitasDoctorHoy({page: pagina, search: busqueda})).unwrap().then((datos) => setDatos(datos)); 
+      } catch (err) {
+        console.log("Error", err);
+        toast.error("Ha habido un problema");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
+  }, [dispatch, pagina, busqueda])
   console.log(datos);
 
   const handleCustomButton = (id) => {
@@ -58,8 +73,21 @@ const TodaysAppointments = () => {
           Mis Citas de Hoy
         </Typography>
 
+        <Box sx={{ gap: 2, mt: 2}}>
+
+          <TextField fullWidth
+            label="Nombre del paciente" placeholder="Busca por nombre..."
+            value={busqueda}
+            onChange={(e) => {
+              setBusqueda(e.target.value);
+              setPagina(1);
+            }}
+          />
+        </Box>
+
         <Box sx={{ mt: 6 }}>
-            {datos?.results?.length > 0 ? (
+            {cargando ? <CustomCircular/> 
+            : datos?.results?.length > 0 ? (
             <Box
                 sx={{
                     

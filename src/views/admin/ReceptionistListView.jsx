@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { recepcionistaDelete, todosRecepcionistasList } from '../../store/UserSlice';
+import { deleteRecepcionista, todosRecepcionistasList } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { MenuItem, Pagination, TextField, Typography } from '@mui/material';
 import { Box } from '@mui/system';
 import CustomButton from '../../components/CustomButton';
 import CustomProfile from '../../components/CustomProfile';
 import { toast } from 'react-toastify';
+import CustomCircular from '../../components/CustomCircular';
 
 const ReceptionistListView = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -22,7 +24,18 @@ const ReceptionistListView = () => {
   const navigate = useNavigate();
 
   useEffect(() =>{
-    dispatch(todosRecepcionistasList({page: pagina, search: busqueda})).unwrap().then(datos => setDatos(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        await dispatch(todosRecepcionistasList({page: pagina, search: busqueda})).unwrap().then(datos => setDatos(datos)); 
+      } catch (err) {
+        console.error("Error", err);
+        toast.error("No se han podido cargar los datos");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch, pagina, busqueda])
   console.log(datos);
 
@@ -41,9 +54,9 @@ const ReceptionistListView = () => {
 
   const handleBorrar = async (id) => {
     try {
-      await dispatch(recepcionistaDelete(id)).unwrap();
+      await dispatch(deleteRecepcionista(id)).unwrap();
       toast.success("Borrado con éxito");
-      cargarRecepcionistas();
+      await cargarRecepcionistas();
     } catch (error) {
       toast.error("No se ha podido borrar el recepcionista");
       console.error(error);
@@ -90,7 +103,8 @@ const ReceptionistListView = () => {
         <Box sx={{ display: "flex", justifyContent: "space-between"}}>
           <CustomButton text="Invitar un recepcionista" color="white" backgroundColor='#16a34a' onClick={handleAnadir}/>
         </Box>
-        {datos?.results?.length > 0 ? (
+        {cargando ? <CustomCircular/> 
+        : datos?.results?.length > 0 ? (
           <Box
               sx={{
                   display: "grid",

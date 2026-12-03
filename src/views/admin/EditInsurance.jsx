@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import CustomBox from '../../components/CustomBox';
 import { Box, TextField, Typography } from '@mui/material';
-import { aseguradoraGet, aseguradoraPost, aseguradoraPut } from '../../store/UserSlice';
+import { getAseguradora, putAseguradora } from '../../store/UserSlice';
 import { toast } from 'react-toastify';
 import { Grid } from '@mui/system';
 import CustomButton from '../../components/CustomButton';
@@ -15,7 +15,7 @@ const EditInsurance = () => {
   const [datos, setDatos] = useState({});
 
   useEffect(() => {
-    dispatch(aseguradoraGet(aseguradoraId)).unwrap().then((datos) => setDatos(datos));
+    dispatch(getAseguradora(aseguradoraId)).unwrap().then((datos) => setDatos(datos));
   }, [dispatch]);
   console.log(datos);
 
@@ -39,7 +39,7 @@ const EditInsurance = () => {
       paginaWeb: e.currentTarget.paginaWeb.value
     }
     try {
-        await dispatch(aseguradoraPut({aseguradoraId, aseguradora})).unwrap();
+        await dispatch(putAseguradora({aseguradoraId, aseguradora})).unwrap();
         toast.success("Aseguradora registrada con éxito con éxito");
         navigate("/admin/aseguradoras");
     } catch (err) {
@@ -209,7 +209,7 @@ const EditInsurance = () => {
 
           </Grid>
 
-          <CustomButton color="#fff" text="Añadir" backgroundColor="#2563eb" type="submit"/>
+          <CustomButton color="#fff" text="Modificar" backgroundColor="#2563eb" type="submit"/>
         </Box>
     </CustomBox>
   )

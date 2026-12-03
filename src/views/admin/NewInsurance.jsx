@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import CustomBox from '../../components/CustomBox';
 import { Box, TextField, Typography } from '@mui/material';
-import { aseguradoraPost } from '../../store/UserSlice';
+import { postAseguradora } from '../../store/UserSlice';
 import { toast } from 'react-toastify';
 import { Grid } from '@mui/system';
 import CustomButton from '../../components/CustomButton';
@@ -26,7 +26,7 @@ const NewInsurance = () => {
       paginaWeb: e.currentTarget.paginaWeb.value
     }
     try {
-        await dispatch(aseguradoraPost(aseguradora)).unwrap();
+        await dispatch(postAseguradora(aseguradora)).unwrap();
         toast.success("Aseguradora registrada con éxito con éxito");
         navigate("/admin/aseguradoras");
     } catch (err) {

@@ -9,8 +9,10 @@ import CustomProfile from '../../components/CustomProfile'
 import { useNavigate } from 'react-router-dom'
 import CustomAppointment from '../../components/CustomAppointment'
 import { toast } from 'react-toastify'
+import CustomCircular from '../../components/CustomCircular'
 
 const CurrentAppointments = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -24,7 +26,18 @@ const CurrentAppointments = () => {
   const navigate = useNavigate();
 
   useEffect(()=>{
-    dispatch(misCitas({page: pagina, estado: estado, doctor: doctor})).unwrap().then(datos => setDatos(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        await dispatch(misCitas({page: pagina, estado: estado, doctor: doctor})).unwrap().then(datos => setDatos(datos));
+      } catch (err) {
+        console.log("Error", err);
+        toast.error("Ha habido un problema");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch, pagina, estado, doctor]);
   console.log(datos);
 
@@ -114,7 +127,8 @@ const CurrentAppointments = () => {
       </Box>
       
       <Box sx={{ mt: 6 }}>
-        {datos?.results?.length > 0 ? (
+        {cargando ? <CustomCircular/> 
+        : datos?.results?.length > 0 ? (
           <Box
               sx={{
                   display: "grid",
