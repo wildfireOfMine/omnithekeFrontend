@@ -8,9 +8,11 @@ import { todasEspecialidades } from '../../store/UserSlice'
 import { useDispatch } from 'react-redux'
 import CustomProfile from '../../components/CustomProfile';
 import CustomButton from '../../components/CustomButton';
+import CustomCircular from '../../components/CustomCircular'
 
 
 const FindYourDoctor = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -26,9 +28,25 @@ const FindYourDoctor = () => {
   const dispatch = useDispatch();
 
   useEffect(() =>{
-    dispatch(todosDoctores({page: pagina, especialidad: especialidad, search: busqueda, aseguradora: aseguradora})).unwrap().then(datos => setDatos(datos));
-    dispatch(todasEspecialidades()).unwrap().then((datos) => setEspecialidades(datos));
-    dispatch(todasAseguradoras()).unwrap().then((datos) => setAseguradoras(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        const [doctores, especialidades, aseguradoras] = await Promise.all([
+          dispatch(todosDoctores({page: pagina, especialidad: especialidad, search: busqueda, aseguradora: aseguradora})).unwrap(),
+          dispatch(todasEspecialidades()).unwrap(),
+          dispatch(todasAseguradoras()).unwrap()
+        ])
+        setDatos(doctores);
+        setEspecialidades(especialidades);
+        setAseguradoras(aseguradoras)
+      } catch (err) {
+        console.log("Error", err);
+        toast.error("Ha habido un error");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch, pagina, especialidad, busqueda, aseguradora])
   console.log(datos);
 
@@ -113,7 +131,8 @@ const FindYourDoctor = () => {
       </Box>
 
       <Box sx={{ mt: 6 }}>
-        {datos?.results?.length > 0 ? (
+        {cargando ? <CustomCircular/> 
+        : datos?.results?.length > 0 ? (
           <Box
               sx={{
                   display: "grid",

@@ -8,8 +8,10 @@ import CustomButton from '../../components/CustomButton';
 import { useNavigate } from 'react-router-dom';
 import { Delete, Edit } from '@mui/icons-material';
 import { toast } from 'react-toastify';
+import CustomCircular from '../../components/CustomCircular';
 
 const SpecialtyListView = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -22,8 +24,18 @@ const SpecialtyListView = () => {
   const navigate = useNavigate();
 
   useEffect(() =>{
-    dispatch(todasEspecialidadesList({page: pagina, search: busqueda})).unwrap().then(datos => setDatos(datos));
-    cargarEspecialidades();
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        await dispatch(todasEspecialidadesList({page: pagina, search: busqueda})).unwrap().then(datos => setDatos(datos));
+      } catch (err) {
+        console.error("Error", err);
+        toast.error("No se han podido cargar los datos");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch, pagina, busqueda])
   console.log(datos);
 
@@ -93,7 +105,8 @@ const SpecialtyListView = () => {
         <Box sx={{ display: "flex", justifyContent: "space-between"}}>
           <CustomButton text="Añadir una especialidad" color="white" backgroundColor='#16a34a' onClick={handleAnadir}/>
         </Box>
-        {datos?.results?.length > 0 ? (
+        {cargando ? <CustomCircular/> 
+        : datos?.results?.length > 0 ? (
           <Box
               sx={{
                   display: "grid",

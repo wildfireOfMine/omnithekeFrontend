@@ -75,6 +75,7 @@ const NewAppointment = () => {
   console.log("HORAS DISPONIBLES", horas);
 
   const handleCrearCita = async () => {
+    toast.info("Cargando...");
     if (!datos) {
       console.log("Todavía no se han cargado los datos del médico");
     } else {

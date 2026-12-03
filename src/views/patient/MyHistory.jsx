@@ -6,8 +6,11 @@ import { MenuItem, Pagination, TextField, Typography } from '@mui/material';
 import { Box } from '@mui/system';
 import CustomQuery from '../../components/CustomQuery';
 import { todasEspecialidades } from '../../store/UserSlice';
+import CustomCircular from '../../components/CustomCircular';
+import { toast } from 'react-toastify';
 
 const MyHistory = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -21,8 +24,24 @@ const MyHistory = () => {
   const dispatch = useDispatch();
 
   useEffect(()=>{
-      dispatch(misConsultas({page: pagina, doctor: doctor, especialidad: especialidad})).unwrap().then(datos => setDatos(datos));
-      dispatch(todasEspecialidades()).unwrap().then((datos) => setEspecialidades(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        const [consultas, especialidades] = await Promise.all([
+          dispatch(misConsultas({page: pagina, doctor: doctor, especialidad: especialidad})).unwrap(),
+          dispatch(todasEspecialidades()).unwrap()
+        ]);
+        setDatos(consultas);
+        setEspecialidades(especialidades);;
+      } catch (err) {
+        console.log("Error", err);
+        toast.error("Ha habido un problema");
+      } finally {
+        setCargando(false);
+      }
+      
+    } 
+    cargarDatos();
   }, [dispatch, pagina, especialidad, doctor]);
     
   console.log(datos);
@@ -87,7 +106,8 @@ const MyHistory = () => {
         </Box>
 
         <Box sx={{ mt: 6 }}>
-            {datos?.results?.length > 0 ? (
+            {cargando ? <CustomCircular/> 
+            : datos?.results?.length > 0 ? (
             <Box
                 sx={{
                     display: "grid",

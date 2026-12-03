@@ -8,6 +8,8 @@ import CustomButton from '../../components/CustomButton';
 import dayjs from "dayjs"
 import 'dayjs/locale/es';
 import { Stack } from '@mui/system';
+import { toast } from 'react-toastify';
+import CustomCircular from '../../components/CustomCircular';
 
 const TodaysAppointments = () => {
   const nombresEstado = {
@@ -26,6 +28,7 @@ const TodaysAppointments = () => {
     no_asistio: "error"
   };
 
+  const [cargando, setCargando] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [datos, setDatos] = useState({
@@ -38,7 +41,18 @@ const TodaysAppointments = () => {
   const [busqueda, setBusqueda] = useState("");
 
   useEffect(() => {
-    dispatch(misCitasDoctorHoy({page: pagina, search: busqueda})).unwrap().then((datos) => setDatos(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        await dispatch(misCitasDoctorHoy({page: pagina, search: busqueda})).unwrap().then((datos) => setDatos(datos)); 
+      } catch (err) {
+        console.log("Error", err);
+        toast.error("Ha habido un problema");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch, pagina, busqueda])
   console.log(datos);
 
@@ -72,7 +86,8 @@ const TodaysAppointments = () => {
         </Box>
 
         <Box sx={{ mt: 6 }}>
-            {datos?.results?.length > 0 ? (
+            {cargando ? <CustomCircular/> 
+            : datos?.results?.length > 0 ? (
             <Box
                 sx={{
                     

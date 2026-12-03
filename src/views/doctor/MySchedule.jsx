@@ -8,16 +8,34 @@ import { Box } from '@mui/system';
 import CustomButton from '../../components/CustomButton';
 import { toast } from 'react-toastify';
 import ScheduleTables from '../../components/SchedulesTable';
+import CustomCircular from '../../components/CustomCircular';
 
 const MySchedule = () => {
+  const [cargando, setCargando] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [datos, setDatos] = useState();
   const [calendarioExistente, setCalendarioExistente] = useState(false);
 
   useEffect(() => {
-    dispatch(conseguirCalendario()).unwrap().then((datos) => setCalendarioExistente(datos.mensaje));
-    dispatch(misHorarios()).unwrap().then((datos) => setDatos(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+
+      try {
+        const [calendario, horarios] = await Promise.all([
+          dispatch(conseguirCalendario()).unwrap(),
+          dispatch(misHorarios()).unwrap()
+        ])
+        setCalendarioExistente(calendario);
+        setDatos(horarios);
+      } catch (err) {
+        console.error("Error", err);
+        toast.error("No se han podido cargar los datos");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch])
   console.log(datos);
   console.log(calendarioExistente);
@@ -46,7 +64,8 @@ const MySchedule = () => {
         >
           Mi Calendario
         </Typography>
-        { calendarioExistente ? 
+        { cargando ? <CustomCircular/> 
+        : calendarioExistente ? 
             <ScheduleTables/>
           : 
             <Box sx={{

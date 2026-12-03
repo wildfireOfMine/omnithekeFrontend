@@ -73,7 +73,8 @@ const PatientSupression = () => {
       </Box>
 
       <Box sx={{ pt: "30px"}}>
-        {datos ? 
+        {cargando ? <CustomCircular/> 
+        : datos && 
             <Card
                 sx={{
                     height: "100%",
@@ -271,7 +272,7 @@ const PatientSupression = () => {
                         <CustomButton backgroundColor="#590000" text="Borrar usuario" color="white" onClick={borrarPaciente}/>
                 </CardContent>
             </Card>
-        : cargando && <CustomCircular/>}
+        }
       </Box>
 
     </CustomBox>

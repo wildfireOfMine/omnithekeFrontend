@@ -10,8 +10,10 @@ import CustomButton from '../../components/CustomButton';
 import { Stack } from '@mui/system';
 import { Delete, Edit, OpenInNew, Web } from '@mui/icons-material';
 import { toast } from 'react-toastify';
+import CustomCircular from '../../components/CustomCircular';
 
 const InsuranceListView = () => {
+  const [cargando, setCargando] = useState(false);
   const [datos, setDatos] = useState({
     count: 0,
     next: null,
@@ -24,7 +26,18 @@ const InsuranceListView = () => {
   const navigate = useNavigate();
 
   useEffect(() =>{
-    dispatch(todasAseguradorasList({page: pagina, search: busqueda})).unwrap().then(datos => setDatos(datos));
+    const cargarDatos = async () => {
+      setCargando(true);
+      try {
+        await dispatch(todasAseguradorasList({page: pagina, search: busqueda})).unwrap().then(datos => setDatos(datos));
+      } catch (err) {
+        console.error("Error", err);
+        toast.error("No se han podido cargar los datos");
+      } finally {
+        setCargando(false);
+      }
+    }
+    cargarDatos();
   }, [dispatch, pagina, busqueda])
   console.log(datos);
 
@@ -95,7 +108,8 @@ const InsuranceListView = () => {
         <Box sx={{ display: "flex", justifyContent: "space-between"}}>
           <CustomButton text="Añadir una aseguradora" color="white" backgroundColor='#16a34a' onClick={handleAnadir}/>
         </Box>
-        {datos?.results?.length > 0 ? (
+        {cargando ? <CustomCircular/> 
+        : datos?.results?.length > 0 ? (
           <Box
               sx={{
                   display: "grid",

@@ -209,7 +209,7 @@ const EditInsurance = () => {
 
           </Grid>
 
-          <CustomButton color="#fff" text="Añadir" backgroundColor="#2563eb" type="submit"/>
+          <CustomButton color="#fff" text="Modificar" backgroundColor="#2563eb" type="submit"/>
         </Box>
     </CustomBox>
   )

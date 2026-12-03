@@ -46,6 +46,7 @@ const DoctorRegister = () => {
 
   const handleFormulario = async (e) => {
     e.preventDefault();
+    toast.info("Cargando...");
     console.log(e.target);
     
     const doctor = {

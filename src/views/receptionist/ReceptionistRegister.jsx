@@ -45,6 +45,7 @@ const ReceptionistRegister = () => {
 
   const handleFormulario = async (e) => {
     e.preventDefault();
+    toast.info("Cargando...");
     console.log(e.target);
     const {
         nombre, primerApellido, segundoApellido,

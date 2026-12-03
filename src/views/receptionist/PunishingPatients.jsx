@@ -10,6 +10,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import { useNavigate } from 'react-router-dom'
 import CustomButton from '../../components/CustomButton'
+import CustomCircular from '../../components/CustomCircular'
 
 const PunishingPatients = () => {
   const dispatch = useDispatch();
@@ -73,8 +74,8 @@ const PunishingPatients = () => {
       </Box>
 
       <Box sx={{ pt: "30px"}}>
-        { cargando && <CircularProgress/>}
-        {datos && 
+        {cargando ? <CustomCircular/> 
+        : datos && 
             <Card
                 sx={{
                     height: "100%",

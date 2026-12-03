@@ -44,7 +44,7 @@ const DoctorListView = () => {
         setAseguradoras(listaAseguradoras);
       } catch (error) {
         console.error("Error", error);
-        toast.error("No se han podido cargar los datos.");
+        toast.error("No se han podido cargar los datos");
       } finally {
         setCargando(false);
       }
