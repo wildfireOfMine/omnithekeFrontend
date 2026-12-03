@@ -19,6 +19,7 @@ import dayjs from 'dayjs'
 import { toast } from 'react-toastify'
 import CustomButton from '../../components/CustomButton'
 import Forbidden from '../public/Forbidden'
+import ExistingAppointment from '../public/ExistingAppointment'
 
 const NewAppointment = () => {
   const dispatch = useDispatch();
@@ -32,6 +33,7 @@ const NewAppointment = () => {
   const [horas, setHoras] = useState([]);
   const [motivo, setMotivo] = useState("");
   const [sinPermisos, setSinPermisos] = useState(false);
+  const [yaHayCita, setYaHayCita] = useState(false);
 
   const horarioDelDia = fechaSeleccionada
   ? horarios.find(
@@ -50,9 +52,12 @@ const NewAppointment = () => {
         setHorarios(horariosDoctor);
       } catch (err) {
         console.log("ERROOOR:", err);
-
-        if (err?.status === 403 || err?.response?.status === 403) {
+        console.log("Entrando...");
+        if (err?.data.codigo === "pacientePenalizado") {
           setSinPermisos(true);
+        } else if ((err?.data.codigo === "citaExistente")) { 
+          console.log("Cita existente")
+          setYaHayCita(true);
         } else {
           toast.error("No se pudieron cargar los datos");
         }
@@ -111,6 +116,8 @@ const NewAppointment = () => {
 
   if (sinPermisos) {
     return <Forbidden />;
+  } else if (yaHayCita) {
+    return <ExistingAppointment/>
   }
 
   return (
