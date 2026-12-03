@@ -14,6 +14,7 @@ const NewReceptionist = () => {
 
   const handleFormulario = async (e) => {
     e.preventDefault();
+    toast.info("Cargando...");
     console.log(e);
     const correo = e.currentTarget.correo.value;
     try {
