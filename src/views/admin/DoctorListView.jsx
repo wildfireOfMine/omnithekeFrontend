@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
-import { deleteDoctor, todasAseguradoras, todasEspecialidades, todosDoctores } from '../../store/UserSlice';
+import { deleteDoctor, restaurarDoctor, todasAseguradoras, todasEspecialidades, todosDoctores } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { MenuItem, Pagination, TextField, Typography } from '@mui/material';
 import { Box } from '@mui/system';
@@ -79,6 +79,19 @@ const DoctorListView = () => {
       await cargarDoctores();
     } catch (error) {
       toast.error("No se ha podido borrar el doctor");
+      console.error(error);
+    }
+  }
+
+  const handleRestaurar = async (id) => {
+    console.log("Entra");
+    try {
+      const respuesta = await dispatch(restaurarDoctor(id)).unwrap();
+      console.log(respuesta);
+      toast.success("Restaurado con éxito");
+      await cargarDoctores();
+    } catch (error) {
+      toast.error("No se ha podido restaurar el doctor");
       console.error(error);
     }
   }
@@ -181,7 +194,7 @@ const DoctorListView = () => {
               }}
           >
               {datos.results.map((doctor) => (
-                <CustomProfile key={doctor.id} usuario={doctor} boton={false} adminPdv={true} handleBorrar={handleBorrar}/>
+                <CustomProfile key={doctor.id} usuario={doctor} boton={false} adminPdv={true} handleBorrar={handleBorrar} handleRestaurar={handleRestaurar}/>
             ))}
           </Box>
       ) : (

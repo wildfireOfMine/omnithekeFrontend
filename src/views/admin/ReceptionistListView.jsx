@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { deleteRecepcionista, todosRecepcionistasList } from '../../store/UserSlice';
+import { deleteRecepcionista, restaurarRecepcionista, todosRecepcionistasList } from '../../store/UserSlice';
 import CustomBox from '../../components/CustomBox';
 import { MenuItem, Pagination, TextField, Typography } from '@mui/material';
 import { Box } from '@mui/system';
@@ -62,6 +62,17 @@ const ReceptionistListView = () => {
       console.error(error);
     }
   }
+
+  const handleRestaurar = async (id) => {
+    try {
+      await dispatch(restaurarRecepcionista(id)).unwrap();
+      toast.success("Restaurado con éxito");
+      await cargarRecepcionistas();
+    } catch (error) {
+      toast.error("No se ha podido restaurar el recepcionista");
+      console.error(error);
+    }
+  }
   return (
     <CustomBox>
       <Typography
@@ -118,7 +129,7 @@ const ReceptionistListView = () => {
               }}
           >
               {datos.results.map((recepcionista) => (
-                <CustomProfile key={recepcionista.id} usuario={recepcionista} boton={false} adminPdv={true} handleBorrar={handleBorrar} recepcionista={true}/>
+                <CustomProfile key={recepcionista.id} usuario={recepcionista} boton={false} adminPdv={true} handleBorrar={handleBorrar} recepcionista={true} handleRestaurar={handleRestaurar}/>
             ))}
           </Box>
       ) : (
