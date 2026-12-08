@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { misCitasDoctorHoy } from '../../store/AppointmentSlice';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CustomBox from '../../components/CustomBox';
 import { Box, Card, Chip, Divider, Pagination, TextField, Typography } from '@mui/material';
 import CustomButton from '../../components/CustomButton';
@@ -40,8 +40,7 @@ const TodaysAppointments = () => {
   const [pagina, setPagina] = useState(1);
   const [busqueda, setBusqueda] = useState("");
 
-  useEffect(() => {
-    const cargarDatos = async () => {
+  const cargarDatos = async () => {
       setCargando(true);
       try {
         await dispatch(misCitasDoctorHoy({page: pagina, search: busqueda})).unwrap().then((datos) => setDatos(datos)); 
@@ -51,10 +50,43 @@ const TodaysAppointments = () => {
       } finally {
         setCargando(false);
       }
-    }
+  }
+
+  useEffect(() => {
     cargarDatos();
   }, [dispatch, pagina, busqueda])
   console.log(datos);
+
+  const socket = useRef(null);
+  const session = useSelector((state) => state.users.session?.token)
+  const REDIS_URL_REACT = import.meta.env.VITE_REDIS_URL_REACT;
+
+  useEffect(() => {
+      const websocket = new WebSocket(`${REDIS_URL_REACT}/ws/citasDoctor/?token=${encodeURIComponent(session)}`);
+
+      socket.current = websocket;
+
+      websocket.onopen = () => console.log("Conectado");
+
+      websocket.onmessage = (e) => {
+          const mensaje = JSON.parse(e.data);
+
+          if (mensaje.tipo === "cita_aprobada") {
+              console.log("NUEVO LISTADO");
+              toast.info("Nueva cita por confirmar");
+              cargarDatos();
+          }
+      };
+
+      websocket.onerror = (error) => console.error("Error WebSocket:", error);
+
+      websocket.onclose = (event) => console.log("WebSocket cerrado:", event.code);
+
+      return () => {
+          websocket.close();
+          socket.current = null;
+      };
+  }, [session]);
 
   const handleCustomButton = (id) => {
     navigate(`/doctor/nuevaConsulta/${id}`)
