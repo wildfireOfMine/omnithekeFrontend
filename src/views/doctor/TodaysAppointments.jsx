@@ -59,7 +59,7 @@ const TodaysAppointments = () => {
 
   const socket = useRef(null);
   const session = useSelector((state) => state.users.session?.token)
-  const REDIS_URL_REACT = import.meta.env.VITE_REDIS_URL_REACT;
+  const REDIS_URL_REACT = import.meta.env.WEBSOCKET_URL;
 
   useEffect(() => {
       const websocket = new WebSocket(`${REDIS_URL_REACT}/ws/citasDoctor/?token=${encodeURIComponent(session)}`);
