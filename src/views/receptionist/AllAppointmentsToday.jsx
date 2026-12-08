@@ -59,7 +59,10 @@ const AllAppointmentsToday = () => {
 
   const socket = useRef(null);
   const session = useSelector((state) => state.users.session?.token)
-  const REDIS_URL_REACT = import.meta.env.WEBSOCKET_URL;
+  const REDIS_URL_REACT = import.meta.env.VITE_WEBSOCKET_URL;
+
+  console.log("VARIABLE WEBSOCKET:", import.meta.env.VITE_WEBSOCKET_URL);
+  console.log("URL FINAL:", `${REDIS_URL_REACT}/ws/citasRecepcionista/?token=${encodeURIComponent(session)}`);
 
   useEffect(() => {
       const websocket = new WebSocket(`${REDIS_URL_REACT}/ws/citasRecepcionista/?token=${encodeURIComponent(session)}`);
