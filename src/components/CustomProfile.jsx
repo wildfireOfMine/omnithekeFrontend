@@ -7,7 +7,7 @@ import React from 'react'
 import CustomButton from './CustomButton';
 import { Block, Business, Delete, Edit } from '@mui/icons-material';
 
-const CustomProfile = ({usuario, boton=true, adminPdv=false, handleBorrar, recepcionista=false}) => {
+const CustomProfile = ({usuario, boton=true, adminPdv=false, handleBorrar, recepcionista=false, handleRestaurar}) => {
     const navigate = useNavigate();
     console.log(usuario);
   return (
@@ -87,7 +87,7 @@ const CustomProfile = ({usuario, boton=true, adminPdv=false, handleBorrar, recep
                         <Button size="small" color="error" sx={{ minWidth: "auto", p: 0.5 }} onClick={()=> handleBorrar(usuario.id)}>
                             <Delete fontSize="small" />
                         </Button>
-                        <Button size="small" color="error" sx={{ minWidth: "auto", p: 0.5 }}>
+                        <Button size="small" color="error" sx={{ minWidth: "auto", p: 0.5 }} onClick={()=> handleRestaurar(usuario.id)}>
                             { !usuario.usuarioActivo && <Block fontSize="small"/>}
                         </Button>
                         

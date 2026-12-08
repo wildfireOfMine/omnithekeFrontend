@@ -203,6 +203,26 @@ export const deleteDoctor = createAsyncThunk(
   }
 );
 
+export const restaurarDoctor = createAsyncThunk(
+  "user/restaurarDoctor",
+  async (doctorPk, { rejectWithValue, getState }) => {
+    try {
+      const state = getState();
+      const session = state.users.session;
+      const respuesta = await axios.patch(`${BACKEND_URL}users/api/restaurarDoctor/${doctorPk}/`, {}, {
+        headers: {
+          Authorization: `Bearer ${session.token}`
+        }
+      });
+      console.log(respuesta);
+      return respuesta.data
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "No se ha podido extraer el doctor");
+    }
+  }
+);
+
+
 
 
 
@@ -494,7 +514,7 @@ export const todosRecepcionistasList = createAsyncThunk(
 export const registrarseRecepcionista = createAsyncThunk(
   "user/registerDoctor",
   async (recepcionista, { rejectWithValue }) => {
-    console.log(doctor);
+    console.log(recepcionista);
     try {
       const respuesta = await axios.post(`${BACKEND_URL}users/api/registrarseRecepcionista/`, recepcionista);
     } catch (err) {
@@ -549,6 +569,25 @@ export const deleteRecepcionista = createAsyncThunk(
       const state = getState();
       const session = state.users.session;
       const respuesta = await axios.delete(`${BACKEND_URL}users/api/deleteRecepcionista/${recepcionistaPk}/`, {
+        headers: {
+          Authorization: `Bearer ${session.token}`
+        }
+      });
+
+      return respuesta.data
+    } catch (error) {
+      return rejectWithValue(error.response?.data || "No se ha podido extraer el recepcionista");
+    }
+  }
+);
+
+export const restaurarRecepcionista = createAsyncThunk(
+  "user/restaurarRecepcionista",
+  async (recepcionistaPk, { rejectWithValue, getState }) => {
+    try {
+      const state = getState();
+      const session = state.users.session;
+      const respuesta = await axios.patch(`${BACKEND_URL}users/api/restaurarRecepcionista/${recepcionistaPk}/`, {}, {
         headers: {
           Authorization: `Bearer ${session.token}`
         }
