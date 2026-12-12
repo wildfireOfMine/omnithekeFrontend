@@ -59,7 +59,7 @@ const EditInsurance = () => {
           margin: "12px",
         }}
         >
-          Añade una Nueva Aseguradora
+          Modificar una Aseguradora
       </Typography>
       
       <Typography sx={{ textAlign: "center", color: "#6b7280", fontSize: "1rem", mb: 4}}>Rellena los datos legales de la aseguradora</Typography>
