@@ -26,7 +26,7 @@ const MySchedule = () => {
           dispatch(conseguirCalendario()).unwrap(),
           dispatch(misHorarios()).unwrap()
         ])
-        setCalendarioExistente(calendario);
+        setCalendarioExistente(calendario.mensaje);
         setDatos(horarios);
       } catch (err) {
         console.error("Error", err);
