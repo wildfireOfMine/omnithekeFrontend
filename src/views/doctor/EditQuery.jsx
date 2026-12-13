@@ -62,7 +62,7 @@ const EditQuery = () => {
           margin: "12px",
         }}
         >
-          Nueva Consulta
+          Editar Consulta
         </Typography>
 
         <Box
